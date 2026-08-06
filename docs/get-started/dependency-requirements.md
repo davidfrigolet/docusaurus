@@ -26,7 +26,7 @@ This section applies only when your application already manages Jackson or an SL
 
 | Library | Compatibility guidance |
 |---|---|
-| Jackson | Keep `jackson-core`, `jackson-databind`, and `jackson-annotations` aligned. The conservative verified floor for the full Maven/KAPT consumer path is `2.16.0`; `2.15.0` fails KAPT. This is not an absolute minimum for every integration. |
+| Jackson | Keep `jackson-core`, `jackson-databind`, and `jackson-annotations` aligned. Flamingock's own modules compile against `2.16.0`; older Jackson releases on your classpath may cause annotation-processing failures (observed with `2.15.0` under KAPT). Verify against your own build before relying on an older version. |
 | SLF4J provider | Optional for execution. If selected, use a 2.x provider. When no compatible 2.x provider exists, SLF4J 2.x ignores a 1.7.x provider and logging falls back to NOP. |
 
 ## Related documentation
